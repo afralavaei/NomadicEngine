@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Prototype – Nomadic Engine</title>
+
+  <link rel="stylesheet" href="../styles/public.css">
+  <link rel="stylesheet" href="../styles/configurator.css">
+  <link rel="stylesheet" href="../styles/portal.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="page">
+
+  <header class="portal-header">
+    <div class="portal-header-left">
+      <a href="../index.html" class="logo">
+        <i class="fa-solid fa-house"></i>
+        <span>Nomadic Engine</span>
+      </a>
+    </div>
+
+    <nav class="portal-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="orders.html">Orders</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="portal-header-right">
+      <a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+    </div>
+  </header>
+
+  <section class="configurator-section">
+    <div class="container">
+
+      <div class="config-header">
+        <div class="config-step-row">
+          <div class="config-step-label">
+            <span class="step-number">Step 3 of 3</span>
+            <span class="step-divider">—</span>
+            <span>Prototype Selection</span>
+          </div>
+          <div class="config-progress">
+            <div class="config-progress-track">
+              <div class="config-progress-fill" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <h1>Choose your prototype</h1>
+
+        <p class="configurator-sub">
+          Select the design that best fits your location and needs.
+        </p>
+      </div>
+
+      <div class="prototype-selection-grid" id="prototypeGrid">
+
+        <button type="button" class="prototype-select-card" data-value="digital-nomad">
+          <div class="prototype-select-icon">
+            <i class="fa-solid fa-house"></i>
+          </div>
+
+          <h3>Digital Nomad</h3>
+
+          <p>
+            A lightweight off-grid micro dwelling designed for remote workers and mobile professionals who frequently move between locations. The configuration prioritizes fast deployment, compact living, and an integrated workspace.
+          </p>
+
+          <ul>
+            <li>Designed for 1–2 occupants or families</li>
+            <li>Lightweight deployable structure</li>
+            <li>Compact living module with workspace</li>
+            <li>Quick assembly and relocation</li>
+            <li>Optimized for mobile lifestyles</li>
+          </ul>
+        </button>
+
+        <button type="button" class="prototype-select-card" data-value="field-researcher">
+          <div class="prototype-select-icon">
+            <i class="fa-solid fa-mountain"></i>
+          </div>
+
+          <h3>Field Researcher</h3>
+
+          <p>
+            A resilient off-grid configuration developed for scientists, survey teams, and field researchers operating in remote environments. The structure prioritizes durability, equipment storage, and adaptability to challenging climates.
+          </p>
+
+          <ul>
+            <li>Designed for 5-10 occupants</li>
+            <li>Dedicated equipment storage modules</li>
+            <li>Durable structural system for harsh environments</li>
+            <li>Adaptable to multiple terrain conditions</li>
+            <li>Extended off-grid autonomy</li>
+          </ul>
+        </button>
+
+        <button type="button" class="prototype-select-card" data-value="eco-steward">
+          <div class="prototype-select-icon">
+            <i class="fa-solid fa-water"></i>
+          </div>
+
+          <h3>Eco Steward</h3>
+
+          <p>
+            A nature-focused dwelling prototype intended for long-term ecological presence with minimal environmental impact. The configuration emphasizes passive environmental strategies and sustainable living systems.
+          </p>
+
+          <ul>
+            <li>Designed for 1–2 occupants</li>
+            <li>Passive environmental design strategies</li>
+            <li>Low ecological footprint</li>
+            <li>Integrated renewable energy systems</li>
+            <li>Comfortable extended living configuration</li>
+          </ul>
+        </button>
+
+      </div>
+
+      <div class="error-box" id="personasError" style="display: none; margin-top: 20px;"></div>
+
+      <div class="configurator-actions quiz-actions">
+        <a href="configurator-begin.html" class="ghost-btn quiz-nav-btn">Back</a>
+        <button type="button" class="primary-btn quiz-nav-btn" id="personasNextBtn">Next</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const grid = document.getElementById("prototypeGrid");
+    const nextBtn = document.getElementById("personasNextBtn");
+    const errorBox = document.getElementById("personasError");
+    let selectedPrototype = null;
+
+    let hideTimeout;
+    function showError(msg) {
+      clearTimeout(hideTimeout);
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+      hideTimeout = setTimeout(() => { errorBox.style.display = 'none'; }, 2000);
+    }
+
+    grid.querySelectorAll(".prototype-select-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const value = card.getAttribute("data-value");
+        const label = card.querySelector("h3")?.textContent || value || "Custom";
+
+        if (card.classList.contains("active")) {
+          card.classList.remove("active");
+          selectedPrototype = null;
+        } else {
+          grid.querySelectorAll(".prototype-select-card").forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          selectedPrototype = label;
+        }
+        errorBox.style.display = "none";
+      });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (!selectedPrototype) {
+        showError("Please select a prototype before proceeding.");
+        return;
+      }
+      sessionStorage.setItem("nomadicPrototype", selectedPrototype);
+      window.location.href = "configurator-generating.html";
+    });
+  </script>
+
+</body>
+</html>

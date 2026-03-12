@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – Nomadic Engine</title>
+
+  <link rel="stylesheet" href="../styles/public.css" />
+  <link rel="stylesheet" href="../styles/portal.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body class="page">
+
+  <header class="portal-header">
+    <div class="portal-header-left">
+      <a href="../index.html" class="logo">
+        <i class="fa-solid fa-house"></i>
+        <span>Nomadic Engine</span>
+      </a>
+    </div>
+
+    <nav class="portal-nav">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="orders.html">Orders</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="portal-header-right">
+  <a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+</div>
+  </header>
+
+  <section class="portal-section">
+    <div class="container">
+
+      <div class="portal-intro">
+        <h1>Dashboard</h1>
+        <p>Welcome back, Afra</p>
+      </div>
+
+      <div class="dashboard-stats">
+        <div class="portal-card stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-folder"></i>
+          </div>
+          <div>
+            <div class="stat-number">3</div>
+            <div class="stat-label">Active Projects</div>
+          </div>
+        </div>
+
+        <div class="portal-card stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-box"></i>
+          </div>
+          <div>
+            <div class="stat-number">1</div>
+            <div class="stat-label">Total Orders</div>
+          </div>
+        </div>
+
+        <a href="configurator-destination.html" class="portal-card new-project-card">
+          <i class="fa-solid fa-plus"></i>
+          <span>New Project</span>
+        </a>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="portal-card">
+          <h2>Quick Actions</h2>
+          <div class="action-stack">
+            <a href="configurator-destination.html" class="secondary-btn full-btn">
+              <i class="fa-solid fa-plus"></i>
+              Start New Design
+            </a>
+
+            <a href="projects.html" class="ghost-btn full-btn">
+              View My Projects
+            </a>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <h2>Getting Started</h2>
+          <div class="getting-started-content">
+            <p>
+              Begin by launching the configurator to design your off-grid dwelling.
+              You’ll be guided through choosing your location, prototype, and customizations.
+            </p>
+
+            <a href="configurator-destination.html" class="primary-btn">
+              Launch Configurator
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

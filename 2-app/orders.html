@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders – Nomadic Engine</title>
+
+  <link rel="stylesheet" href="../styles/public.css">
+  <link rel="stylesheet" href="../styles/portal.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="page">
+
+  <header class="portal-header">
+    <div class="portal-header-left">
+      <a href="../index.html" class="logo">
+        <i class="fa-solid fa-house"></i>
+        <span>Nomadic Engine</span>
+      </a>
+    </div>
+
+    <nav class="portal-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="orders.html" class="active">Orders</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="portal-header-right">
+      <a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+    </div>
+  </header>
+
+  <section class="portal-section">
+    <div class="container">
+
+      <div class="portal-intro">
+        <h1>Orders</h1>
+      </div>
+
+      <div class="orders-list">
+
+        <div class="order-card">
+          <div class="order-left">
+            <h3>Order #NE-1042</h3>
+            <p class="order-project">Forest Cabin</p>
+            <p class="order-date">March 2, 2026</p>
+          </div>
+
+          <div class="order-right">
+            <div class="order-price">$12,400.00</div>
+            <span class="project-status">processing</span>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-left">
+            <h3>Order #NE-1037</h3>
+            <p class="order-project">Mountain Retreat</p>
+            <p class="order-date">February 21, 2026</p>
+          </div>
+
+          <div class="order-right">
+            <div class="order-price">$18,900.00</div>
+            <span class="project-status">confirmed</span>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-left">
+            <h3>Order #NE-1018</h3>
+            <p class="order-project">Coastal Haven</p>
+            <p class="order-date">January 29, 2026</p>
+          </div>
+
+          <div class="order-right">
+            <div class="order-price">$15,750.00</div>
+            <span class="project-status">completed</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

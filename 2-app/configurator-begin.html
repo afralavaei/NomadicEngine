@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>How To Begin – Nomadic Engine</title>
+
+<link rel="stylesheet" href="../styles/public.css">
+<link rel="stylesheet" href="../styles/configurator.css">
+<link rel="stylesheet" href="../styles/portal.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body class="page">
+
+<header class="portal-header">
+
+<div class="portal-header-left">
+<a href="../index.html" class="logo">
+<i class="fa-solid fa-house"></i>
+<span>Nomadic Engine</span>
+</a>
+</div>
+
+<nav class="portal-nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="projects.html">Projects</a>
+<a href="orders.html">Orders</a>
+<a href="profile.html">Profile</a>
+<a href="settings.html">Settings</a>
+</nav>
+
+<div class="portal-header-right">
+<a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+</div>
+
+</header>
+
+
+<section class="configurator-section">
+
+<div class="container container-md">
+
+<div class="config-header">
+
+<div class="config-step-row">
+<div class="config-step-label">
+<span class="step-number">Step 2 </span>
+<span class="step-divider">—</span>
+<span>Choose Your Design Direction</span>
+</div>
+<div class="config-progress">
+<div class="config-progress-track">
+<div class="config-progress-fill" style="width: 66.6%"></div>
+</div>
+</div>
+</div>
+
+<h1>How would you like to start designing?</h1>
+
+<p class="configurator-sub">
+Start from one of our default personas or build a custom dwelling.
+</p>
+
+</div>
+
+
+<div class="begin-options-grid">
+
+
+<a href="configurator-default-personas.html" class="begin-option-card">
+
+<div class="begin-icon">
+<i class="fa-solid fa-layer-group"></i>
+</div>
+
+<h3>Use Default Personas</h3>
+
+<p>
+Start with a proven living profile and customize it to your needs.
+</p>
+
+</a>
+
+
+
+<a href="configurator-occupants.html" class="begin-option-card">
+
+<div class="begin-icon">
+<i class="fa-solid fa-sparkles"></i>
+</div>
+
+<h3>Start from Scratch</h3>
+
+<p>
+Answer a few questions and generate a custom dwelling design.
+</p>
+
+</a>
+
+
+</div>
+
+
+      <div class="error-box" id="beginError" style="display:none; margin-top:20px;"></div>
+
+      <div class="configurator-actions quiz-actions">
+        <a href="configurator-destination.html" class="ghost-btn quiz-nav-btn">Back</a>
+        <button type="button" class="primary-btn quiz-nav-btn" id="beginNextBtn" disabled>Next</button>
+      </div>
+
+    </div>
+
+</section>
+
+<script>
+  const options = document.querySelectorAll('.begin-option-card');
+  const nextBtn = document.getElementById('beginNextBtn');
+  const errorBox = document.getElementById('beginError');
+  let selectedOption = null;
+  let hideTimeout;
+
+  function showError(msg) {
+    clearTimeout(hideTimeout);
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+    hideTimeout = setTimeout(() => { errorBox.style.display = 'none'; }, 2000);
+  }
+
+  options.forEach((opt) => {
+    opt.addEventListener('click', (e) => {
+      // treat like radio
+      if (opt.classList.contains('active')) {
+        opt.classList.remove('active');
+        selectedOption = null;
+        nextBtn.disabled = true;
+      } else {
+        options.forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+        selectedOption = opt.getAttribute('href');
+        nextBtn.disabled = false;
+        errorBox.style.display = 'none';
+      }
+      e.preventDefault();
+    });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (!selectedOption) {
+      showError('Please choose a direction before continuing.');
+      return;
+    }
+    window.location.href = selectedOption;
+  });
+</script>
+
+</body>
+</html>

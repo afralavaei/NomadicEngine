@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Destination – Nomadic Engine</title>
+
+<link rel="stylesheet" href="../styles/public.css">
+<link rel="stylesheet" href="../styles/configurator.css">
+<link rel="stylesheet" href="../styles/portal.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+</head>
+
+
+<body class="page">
+
+<header class="portal-header">
+
+<div class="portal-header-left">
+<a href="../index.html" class="logo">
+<i class="fa-solid fa-house"></i>
+<span>Nomadic Engine</span>
+</a>
+</div>
+
+<nav class="portal-nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="projects.html">Projects</a>
+<a href="orders.html">Orders</a>
+<a href="profile.html">Profile</a>
+<a href="settings.html">Settings</a>
+</nav>
+
+<div class="portal-header-right">
+<a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+</div>
+
+</header>
+
+
+<section class="configurator-section">
+
+<div class="container container-md">
+
+<div class="config-header">
+
+<div class="config-step-row">
+<div class="config-step-label">
+<span class="step-number">Step 1 </span>
+<span class="step-divider">—</span>
+<span>Destination</span>
+</div>
+<div class="config-progress">
+<div class="config-progress-track">
+<div class="config-progress-fill" style="width: 33.3%"></div>
+</div>
+</div>
+</div>
+
+<h1>First let's choose a destination</h1>
+
+<p class="configurator-sub">
+Where do you want your Nomadic Engine to be located?
+</p>
+
+</div>
+
+
+<div class="location-picker">
+
+  <div class="map-search">
+    <div id="autocomplete-container"></div>
+  </div>
+
+  <div id="map"></div>
+
+  <div class="result-box">
+    <div><strong>Selected place:</strong> <span id="place-name">None</span></div>
+    <div><strong>Address:</strong> <span id="place-address">None</span></div>
+    <div><strong>Latitude:</strong> <span id="lat">None</span></div>
+    <div><strong>Longitude:</strong> <span id="lng">None</span></div>
+  </div>
+
+</div>
+
+<div class="error-box" id="errorBox" style="display: none;"></div>
+
+<div class="configurator-actions quiz-actions">
+
+<a href="dashboard.html" class="ghost-btn quiz-nav-btn">
+Back
+</a>
+
+<a href="configurator-begin.html" class="primary-btn quiz-nav-btn" id="nextBtn">
+Next
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<script type="module" src="../js/main.js"></script>
+
+<script>
+  let map;
+  let marker;
+  let selectedLocation = null;
+  let lockedLocation = false;
+
+  const errorBox = document.getElementById("errorBox");
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = true;
+  const lockBtn = document.createElement("button");
+
+  let hideTimeout;
+  function showError(msg) {
+    clearTimeout(hideTimeout);
+    errorBox.textContent = msg;
+    errorBox.style.display = "block";
+    hideTimeout = setTimeout(hideError, 2000);
+  }
+
+  function hideError() {
+    errorBox.style.display = "none";
+  }
+
+  async function initMap() {
+    // append lock button under map output
+    const actions = document.querySelector('.configurator-actions');
+    lockBtn.id = 'lockBtn';
+    lockBtn.type = 'button';
+    lockBtn.className = 'primary-btn quiz-nav-btn';
+    lockBtn.textContent = 'Lock Location';
+    actions.insertBefore(lockBtn, actions.children[actions.children.length-1]);
+
+    lockBtn.addEventListener('click', () => {
+      if (!selectedLocation) {
+        showError('Please choose a location before locking.');
+        return;
+      }
+      lockedLocation = true;
+      lockBtn.textContent = 'Location Locked';
+      lockBtn.disabled = true;
+      nextBtn.disabled = false;
+      // optionally disable map interactions
+    });
+    const { Map } = await google.maps.importLibrary("maps");
+    const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+    const { PlaceAutocompleteElement } = await google.maps.importLibrary("places");
+
+    const defaultCenter = { lat: 51.5074, lng: -0.1278 };
+
+    map = new Map(document.getElementById("map"), {
+      center: defaultCenter,
+      zoom: 12,
+      mapId: "DEMO_MAP_ID"
+    });
+
+    marker = new AdvancedMarkerElement({
+      map,
+      position: defaultCenter,
+      gmpDraggable: true,
+      title: "Selected location"
+    });
+
+    let following = true;
+
+    const autocomplete = new PlaceAutocompleteElement();
+    document.getElementById("autocomplete-container").appendChild(autocomplete);
+
+    autocomplete.addEventListener("gmp-select", async ({ placePrediction }) => {
+      following = false;
+      const place = placePrediction.toPlace();
+
+      await place.fetchFields({
+        fields: ["displayName", "formattedAddress", "location"]
+      });
+
+      if (!place.location) return;
+
+      const position = {
+        lat: place.location.lat(),
+        lng: place.location.lng()
+      };
+
+      map.setCenter(position);
+      map.setZoom(15);
+      marker.position = position;
+
+      selectedLocation = {
+        name: place.displayName || "",
+        address: place.formattedAddress || "",
+        lat: position.lat,
+        lng: position.lng
+      };
+
+      updateOutput(selectedLocation);
+      hideError();
+    });
+
+    map.addListener("mousemove", (event) => {
+      if (following && event.latLng) {
+        const pos = {
+          lat: event.latLng.lat(),
+          lng: event.latLng.lng()
+        };
+        marker.position = pos;
+      }
+    });
+
+    map.addListener("click", (event) => {
+      if (!event.latLng) return;
+
+      following = false;
+      const position = {
+        lat: event.latLng.lat(),
+        lng: event.latLng.lng()
+      };
+
+      marker.position = position;
+
+      selectedLocation = {
+        name: "Custom pin",
+        address: "Clicked map location",
+        lat: position.lat,
+        lng: position.lng
+      };
+
+      updateOutput(selectedLocation);
+      hideError();
+    });
+
+    marker.addListener("dragend", () => {
+      const pos = marker.position;
+      if (!pos) return;
+
+      let lat, lng;
+
+      if (typeof pos.lat === "function") {
+        lat = pos.lat();
+        lng = pos.lng();
+      } else {
+        lat = pos.lat;
+        lng = pos.lng;
+      }
+
+      selectedLocation = {
+        name: "Custom pin",
+        address: "Dragged marker position",
+        lat,
+        lng
+      };
+
+      updateOutput(selectedLocation);
+      hideError();
+    });
+
+    selectedLocation = {
+      name: "Default",
+      address: "London",
+      lat: defaultCenter.lat,
+      lng: defaultCenter.lng
+    };
+
+    updateOutput(selectedLocation);
+  }
+
+  function updateOutput({ name, address, lat, lng }) {
+    document.getElementById("place-name").textContent = name || "None";
+    document.getElementById("place-address").textContent = address || "None";
+    document.getElementById("lat").textContent = typeof lat === "number" ? lat.toFixed(6) : "None";
+    document.getElementById("lng").textContent = typeof lng === "number" ? lng.toFixed(6) : "None";
+  }
+
+  nextBtn.addEventListener("click", function (e) {
+    if (!selectedLocation) {
+      e.preventDefault();
+      showError("Please enter or select a destination before proceeding.");
+      return;
+    }
+    if (!lockedLocation) {
+      e.preventDefault();
+      showError("Please lock your selected location before continuing.");
+      return;
+    }
+
+    hideError();
+
+    sessionStorage.setItem("nomadicDestination", JSON.stringify(selectedLocation));
+  });
+
+  window.initMap = initMap;
+</script>
+
+<script
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDKhTVT38dmEpfFTdaQDXyPcTJJMcVYXVw&loading=async&callback=initMap"
+  async
+  defer
+></script>
+
+</body>
+</html>

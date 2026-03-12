@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact – Nomadic Engine</title>
+
+<link rel="stylesheet" href="styles/public.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body class="page">
+
+<header class="site-header">
+
+<div class="header-left">
+<a href="index.html" class="logo">
+<i class="fa-solid fa-house"></i>
+<span>Nomadic Engine</span>
+</a>
+</div>
+
+<nav class="header-center">
+<a href="about.html">About</a>
+<a href="prototypes.html">Prototypes</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<div class="header-right">
+<a href="login.html" class="login-btn">Login</a>
+</div>
+
+</header>
+
+
+
+<section class="contact-section">
+
+<div class="container container-md">
+
+<div class="contact-header">
+
+<h1>Get In Touch</h1>
+
+<p>Have questions about our dwellings? We're here to help.</p>
+
+</div>
+
+
+<div class="contact-grid">
+
+
+<div class="contact-card">
+
+<form id="contactForm">
+
+<div class="form-group">
+<label>Name</label>
+<input type="text" id="name" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="form-group">
+<label>Message</label>
+<textarea id="message" required></textarea>
+</div>
+
+<button type="submit" class="primary-btn" id="submitBtn">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+
+
+<div class="contact-info">
+
+
+<div class="contact-item">
+
+<div class="contact-icon">
+<i class="fa-solid fa-envelope"></i>
+</div>
+
+<div>
+<h3>Email</h3>
+<p>hello@nomadicengine.com</p>
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<div class="contact-icon">
+<i class="fa-solid fa-phone"></i>
+</div>
+
+<div>
+<h3>Phone</h3>
+<p>+44 (20) 1234 5678</p>
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<div class="contact-icon">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+
+<div>
+<h3>Location</h3>
+<p>London, United Kingdom</p>
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<script>
+
+const form = document.getElementById("contactForm");
+const button = document.getElementById("submitBtn");
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+button.innerText = "Message Sent!";
+
+form.reset();
+
+setTimeout(() => {
+button.innerText = "Send Message";
+},3000);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,373 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurator Questionnaire – Nomadic Engine</title>
+
+  <link rel="stylesheet" href="../styles/public.css">
+  <link rel="stylesheet" href="../styles/configurator.css">
+  <link rel="stylesheet" href="../styles/portal.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body class="page">
+  <header class="portal-header">
+    <div class="portal-header-left">
+      <a href="../index.html" class="logo">
+        <i class="fa-solid fa-house"></i>
+        <span>Nomadic Engine</span>
+      </a>
+    </div>
+
+    <nav class="portal-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="orders.html">Orders</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="portal-header-right">
+      <a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+    </div>
+  </header>
+
+  <section class="configurator-section">
+    <div class="container container-md">
+
+      <div class="config-header">
+        <div class="config-step-row">
+          <div class="config-step-label">
+            <span class="step-number" id="stepNumber">Step 3 of 7</span>
+            <span class="step-divider">—</span>
+            <span id="stepTitle">Occupants</span>
+          </div>
+          <div class="config-progress">
+            <div class="config-progress-track">
+              <div class="config-progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+        <h1 id="questionTitle">How many people will stay here?</h1>
+        <p class="configurator-sub" id="questionSubtitle">
+          Specify how many adults and children are staying.
+        </p>
+      </div>
+
+      <div class="quiz-shell">
+        <!-- Step 1: Occupants -->
+        <div class="quiz-step active" data-step="1">
+          <div class="occupant-group booking-style">
+            <div class="occupant-row">
+              <div class="occupant-label">
+                <span class="occupant-title">Adults</span>
+            
+              </div>
+              <div class="counter">
+                <button type="button" data-counter="adults" data-delta="-1">-</button>
+                <span id="adultCount">0</span>
+                <button type="button" data-counter="adults" data-delta="1">+</button>
+              </div>
+            </div>
+
+            <div class="occupant-row">
+              <div class="occupant-label">
+                <span class="occupant-title">Children</span>
+                <span class="occupant-note">Under 12</span>
+              </div>
+              <div class="counter">
+                <button type="button" data-counter="children" data-delta="-1">-</button>
+                <span id="childCount">0</span>
+                <button type="button" data-counter="children" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Duration -->
+        <div class="quiz-step" data-step="2">
+          <div class="quiz-options-grid single-select" data-group="duration">
+            <button type="button" class="quiz-option" data-value="1-3-weeks">
+              <span class="option-title">1–3 weeks</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="1-3-months">
+              <span class="option-title">1–3 months</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="3-12-months">
+              <span class="option-title">3–12 months</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Functions -->
+        <div class="quiz-step" data-step="3">
+          <div class="quiz-options-grid multi-select" data-group="functions">
+            <button type="button" class="quiz-option" data-value="living">
+              <span class="option-title">Living</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="working">
+              <span class="option-title">Working</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="storage">
+              <span class="option-title">Storage</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="lab">
+              <span class="option-title">Lab</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="wellness">
+              <span class="option-title">Wellness</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="outdoor-gathering">
+              <span class="option-title">Outdoor / Gathering</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4: Off-grid -->
+        <div class="quiz-step" data-step="4">
+          <div class="quiz-options-grid single-select" data-group="offgrid">
+            <button type="button" class="quiz-option" data-value="yes">
+              <span class="option-title">Yes</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="no">
+              <span class="option-title">No</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 5: Priority -->
+        <div class="quiz-step" data-step="5">
+          <div class="quiz-options-grid single-select" data-group="priority">
+            <button type="button" class="quiz-option" data-value="efficiency">
+              <span class="option-title">Efficiency</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="comfort">
+              <span class="option-title">Comfort</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="flexibility">
+              <span class="option-title">Flexibility</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="productivity">
+              <span class="option-title">Productivity</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="privacy">
+              <span class="option-title">Privacy</span>
+            </button>
+            <button type="button" class="quiz-option" data-value="sustainability">
+              <span class="option-title">Sustainability</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBox" style="display: none;"></div>
+      <div class="configurator-actions quiz-actions">
+        <button type="button" class="ghost-btn quiz-nav-btn" id="backBtn">
+          Back
+        </button>
+        <button type="button" class="primary-btn quiz-nav-btn" id="nextBtn">
+          Next
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const totalSteps = 5;
+    let currentStep = 1;
+
+    const state = {
+      adults: 0,
+      children: 0,
+      duration: null,
+      functions: new Set(),
+      offgrid: null,
+      priority: null,
+    };
+
+    const stepNumberEl = document.getElementById("stepNumber");
+    const stepTitleEl = document.getElementById("stepTitle");
+    const questionTitleEl = document.getElementById("questionTitle");
+    const questionSubtitleEl = document.getElementById("questionSubtitle");
+    const progressFillEl = document.getElementById("progressFill");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const steps = Array.from(document.querySelectorAll(".quiz-step"));
+
+    const stepMeta = {
+      1: {
+        title: "Occupants",
+        question: "How many people will stay here?",
+        subtitle: "Specify how many adults and children are staying.",
+      },
+      2: {
+        title: "Duration",
+        question: "How long will you stay?",
+        subtitle: "Choose the time range that best describes your stay.",
+      },
+      3: {
+        title: "Functions",
+        question: "What functions should the engine support?",
+        subtitle: "Select all the ways you plan to use this engine.",
+      },
+      4: {
+        title: "Off-grid",
+        question: "Do you want to experience off-grid living?",
+        subtitle: "Decide whether the engine should operate independently from existing infrastructure.",
+      },
+      5: {
+        title: "Priority",
+        question: "What matters most in your setup?",
+        subtitle: "Pick the primary value that should guide the design.",
+      },
+    };
+
+    const totalFlowSteps = 7;
+
+    function updateStep() {
+      steps.forEach((step) => {
+        const stepId = Number(step.getAttribute("data-step"));
+        step.classList.toggle("active", stepId === currentStep);
+      });
+
+      const meta = stepMeta[currentStep];
+      const flowStep = currentStep + 2;
+      stepNumberEl.textContent = `Step ${flowStep} of ${totalFlowSteps}`;
+      stepTitleEl.textContent = meta.title;
+      questionTitleEl.textContent = meta.question;
+      questionSubtitleEl.textContent = meta.subtitle;
+
+      const progress = (flowStep / totalFlowSteps) * 100;
+      progressFillEl.style.width = progress + "%";
+
+      // always allow going back (step 1 will ship them to the previous screen)
+      backBtn.disabled = false;
+      backBtn.classList.remove("disabled");
+
+      nextBtn.textContent = currentStep === totalSteps ? "Continue" : "Next";
+    }
+
+    function changeCounter(type, delta) {
+      if (type === "adults") {
+        state.adults = Math.max(1, state.adults + delta);
+        document.getElementById("adultCount").textContent = state.adults;
+      } else if (type === "children") {
+        state.children = Math.max(0, state.children + delta);
+        document.getElementById("childCount").textContent = state.children;
+      }
+    }
+
+    document.querySelectorAll(".counter button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-counter");
+        const delta = Number(btn.getAttribute("data-delta"));
+        changeCounter(type, delta);
+      });
+    });
+
+    document.querySelectorAll(".quiz-options-grid.single-select").forEach((group) => {
+      const groupName = group.getAttribute("data-group");
+      group.addEventListener("click", (e) => {
+        const option = e.target.closest(".quiz-option");
+        if (!option) return;
+
+        group.querySelectorAll(".quiz-option").forEach((el) => el.classList.remove("active"));
+        option.classList.add("active");
+
+        const value = option.getAttribute("data-value");
+        if (groupName === "duration") state.duration = value;
+        if (groupName === "offgrid") state.offgrid = value;
+        if (groupName === "priority") state.priority = value;
+      });
+    });
+
+    document.querySelectorAll(".quiz-options-grid.multi-select").forEach((group) => {
+      const groupName = group.getAttribute("data-group");
+      group.addEventListener("click", (e) => {
+        const option = e.target.closest(".quiz-option");
+        if (!option) return;
+
+        const value = option.getAttribute("data-value");
+        option.classList.toggle("active");
+
+        if (groupName === "functions") {
+          if (option.classList.contains("active")) {
+            state.functions.add(value);
+          } else {
+            state.functions.delete(value);
+          }
+        }
+      });
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (currentStep > 1) {
+        currentStep -= 1;
+        updateStep();
+      } else {
+        // on step 1 go back to start screen
+        window.location.href = "configurator-begin.html";
+      }
+    });
+
+    const errorBox = document.getElementById('errorBox');
+    let hideTimeout;
+    function showError(msg) {
+      clearTimeout(hideTimeout);
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+      hideTimeout = setTimeout(hideError, 2000);
+    }
+    function hideError() {
+      errorBox.style.display = 'none';
+    }
+
+    function isStepValid(step) {
+      switch (step) {
+        case 1:
+          // adults minimum enforced by counters; always valid
+          return state.adults > 0;
+        case 2:
+          return state.duration !== null;
+        case 3:
+          return state.functions.size > 0;
+        case 4:
+          return state.offgrid !== null;
+        case 5:
+          return state.priority !== null;
+        default:
+          return true;
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (!isStepValid(currentStep)) {
+        showError("Please make a selection before proceeding.");
+        return;
+      } else {
+        hideError();
+      }
+
+      if (currentStep < totalSteps) {
+        currentStep += 1;
+        updateStep();
+      } else {
+        // Final step: persist answers for the builder and continue
+        const occupantsSummary = {
+          adults: state.adults,
+          children: state.children,
+          duration: state.duration,
+          functions: Array.from(state.functions),
+          offgrid: state.offgrid,
+          priority: state.priority,
+        };
+        sessionStorage.setItem("nomadicOccupants", JSON.stringify(occupantsSummary));
+        window.location.href = "configurator-generating.html";
+      }
+    });
+
+    updateStep();
+  </script>
+</body>

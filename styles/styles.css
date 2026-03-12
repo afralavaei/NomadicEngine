@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f3f5f1;
+  color: #1f2a22;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.container {
+  width: 80%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+
+.site-header {
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #dde4dc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 80px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left,
+.header-center,
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-left,
+.header-right {
+  flex: 1;
+}
+
+.header-center {
+  gap: 36px;
+  justify-content: center;
+}
+
+.header-right {
+  justify-content: flex-end;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #1f2a22;
+}
+
+.logo i {
+  color: #7a8f7b;
+  font-size: 1rem;
+}
+
+.header-center a {
+  color: #66706a;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.header-center a:hover {
+  color: #1f2a22;
+}
+
+.login-btn {
+  border: 1px solid #dde4dc;
+  border-radius: 14px;
+  padding: 12px 24px;
+  color: #1f2a22;
+  font-weight: 500;
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.login-btn:hover {
+  background-color: #ffffff;
+}
+
+/* Hero */
+
+.hero-section {
+  padding: 96px 0;
+}
+
+.hero-content {
+  max-width: 760px;
+  margin: 0 auto 64px auto;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 3.4rem;
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: #1f2a22;
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #66706a;
+  margin-bottom: 32px;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #7a8f7b;
+  color: #ffffff;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.primary-btn:hover {
+  background-color: #687b69;
+}
+
+/* Features */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 80px;
+}
+
+.feature-card {
+  background-color: #ffffff;
+  border: 1px solid #dde4dc;
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(31, 42, 34, 0.05);
+}
+
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px auto;
+  border-radius: 50%;
+  background-color: #f3f5f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-circle i {
+  color: #7a8f7b;
+  font-size: 1.2rem;
+}
+
+.feature-card h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #1f2a22;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #66706a;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+/* CTA */
+
+.cta-section {
+  background-color: #ffffff;
+  padding: 96px 0;
+}
+
+.cta-content {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: #1f2a22;
+  margin-bottom: 24px;
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  color: #66706a;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .site-header {
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px 24px;
+  }
+
+  .header-center {
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-content h1 {
+    font-size: 2.6rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section,
+  .cta-section {
+    padding: 72px 0;
+  }
+
+  .hero-content h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-content p,
+  .cta-content p {
+    font-size: 1rem;
+  }
+
+  .primary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

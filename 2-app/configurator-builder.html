@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Nomadic Engine Builder</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../styles/public.css">
+  <link rel="stylesheet" href="../styles/portal.css">
+  <link rel="stylesheet" href="../styles/builder.css">
+</head>
+
+<body class="page"></body>
+  <header class="portal-header">
+    <div class="portal-header-left">
+      <a href="../index.html" class="logo">
+        <i class="fa-solid fa-house"></i>
+        <span>Nomadic Engine</span>
+      </a>
+    </div>
+
+    <nav class="portal-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="orders.html">Orders</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="portal-header-right">
+      <a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+    </div>
+  </header>
+
+  <div id="ui-root">
+
+    <!-- top bar -->
+    <div class="builder-topbar">
+      <div class="builder-topbar-left">
+        <button id="btnBack" class="icon-btn" title="Back" aria-label="Back">
+          <i data-lucide="arrow-left"></i>
+        </button>
+
+        <div class="builder-status-wrap">
+          <div id="connectionDot" class="connection-dot"></div>
+          <div id="statusText" class="status-text">Connecting...</div>
+          <div id="loadingSpinner" class="loading-spinner" data-pct="0"></div>
+        </div>
+      </div>
+
+      <div class="builder-topbar-right">
+        <button id="btnToggleToolbar" class="icon-btn" title="Toggle tools" aria-label="Toggle tools">
+          <i data-lucide="move-3d"></i>
+        </button>
+
+        <button id="btnToggleParams" class="icon-btn" title="Toggle parameters" aria-label="Toggle parameters">
+          <i data-lucide="sliders-horizontal"></i>
+        </button>
+
+        <button id="btnToggleChat" class="icon-btn" title="Toggle chat" aria-label="Toggle chat">
+          <i data-lucide="message-square"></i>
+        </button>
+
+        <button id="btnSaveDesign" class="soft-btn" title="Save Design">
+          Save Design
+        </button>
+
+        <button id="btnCheckout" class="primary-btn builder-checkout-btn" title="Checkout">
+          Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- layout overlay -->
+    <div class="builder-overlay-layout">
+
+      <!-- left panel -->
+      <aside class="panel builder-left-panel sliders">
+        <div class="panel-section">
+          <h2 class="builder-panel-title">Nomadic Engine</h2>
+          <p class="builder-panel-subtitle">Customize your dwelling and review the current setup.</p>
+        </div>
+
+        <div class="panel-section">
+          <h3 class="builder-section-title">Configuration Summary</h3>
+
+          <div class="summary-block">
+            <div class="summary-row"><span>Coordinates</span><strong id="summaryCoords">–</strong></div>
+            <div class="summary-row"><span>Occupants</span><strong id="summaryOccupants">–</strong></div>
+            <div class="summary-row"><span>Stay duration</span><strong id="summaryDuration">–</strong></div>
+            <div class="summary-row"><span>Off‑grid</span><strong id="summaryOffgrid">–</strong></div>
+            <div class="summary-row"><span>Functions</span><strong id="summaryFunctions">–</strong></div>
+            <div class="summary-row"><span>Prototype</span><strong id="summaryPrototype">Custom</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3 class="builder-section-title">Parameters</h3>
+
+          <div class="param-block">
+  <div class="param-head">
+    <label for="sCellSize">Cell Size</label>
+    <span id="vCellSize">0.4</span>
+  </div>
+  <input id="sCellSize" type="range" min="0" max="1" step="0.1" value="0.4">
+</div>
+
+<div class="param-block">
+  <div class="param-head">
+    <label for="sHeight">Height</label>
+    <span id="vHeight">18</span>
+  </div>
+  <input id="sHeight" type="range" min="0" max="100" step="1" value="18">
+</div>
+
+<div class="param-block">
+  <div class="param-head">
+    <label for="sWidth">Width</label>
+    <span id="vWidth">22</span>
+  </div>
+  <input id="sWidth" type="range" min="0" max="100" step="1" value="22">
+</div>
+
+<div class="param-block">
+  <div class="param-head">
+    <label for="sHA">H-a</label>
+    <span id="vHA">6</span>
+  </div>
+  <input id="sHA" type="range" min="1" max="20" step="1" value="6">
+</div>
+
+<div class="param-block">
+  <div class="param-head">
+    <label for="sHB">H-b</label>
+    <span id="vHB">14</span>
+  </div>
+  <input id="sHB" type="range" min="1" max="20" step="1" value="14">
+</div>
+
+<div class="param-block">
+  <div class="param-head">
+    <label for="sHC">H-c</label>
+    <span id="vHC">16</span>
+  </div>
+  <input id="sHC" type="range" min="1" max="20" step="1" value="16">
+</div>
+
+<div class="param-block">
+  <div class="param-head">
+    <label for="sMinHeight">Minimum Height</label>
+    <span id="vMinHeight">7</span>
+  </div>
+  <input id="sMinHeight" type="range" min="1" max="20" step="1" value="7">
+</div>
+
+<div class="param-block">
+  <div class="param-head">
+    <label for="sRibDistance">Rib Distance</label>
+    <span id="vRibDistance">9</span>
+  </div>
+  <input id="sRibDistance" type="range" min="1" max="10" step="1" value="9">
+</div>
+
+<div class="param-block">
+  <div class="param-head">
+    <label for="sCount">Count</label>
+    <span id="vCount">7</span>
+  </div>
+  <input id="sCount" type="range" min="1" max="10" step="1" value="7">
+</div>
+
+
+        </div>
+      </aside>
+
+      <!-- center model tools -->
+      <div class="builder-center-ui">
+        <div class="panel toolbar builder-toolbar-panel">
+          <button id="btnMove" class="active">Move</button>
+          <button id="btnRotate">Rotate</button>
+          <button id="btnScale">Scale</button>
+        </div>
+
+        <div class="panel builder-tool-slider">
+          <div class="tool-slider-head">
+            <span id="toolSliderLabel">Move amount</span>
+            <span id="toolSliderValue">0</span>
+          </div>
+          <input id="toolSlider" type="range" min="-10" max="10" step="1" value="0">
+        </div>
+      </div>
+
+      <!-- right panel -->
+      <aside class="panel builder-right-panel chat">
+        <div class="panel-section">
+          <h3 class="builder-section-title">Engine Assistant</h3>
+          <p class="builder-panel-subtitle">Describe changes and test simple model edits.</p>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="chat-input-wrap">
+          <textarea id="chatInput" placeholder="Describe what you want… (try: make it taller)"></textarea>
+          <button id="chatSend">Send</button>
+        </div>
+      </aside>
+
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module" src="../js/builder.js"></script>
+</body>
+</html>

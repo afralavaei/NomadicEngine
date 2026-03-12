@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile – Nomadic Engine</title>
+
+  <link rel="stylesheet" href="../styles/public.css">
+  <link rel="stylesheet" href="../styles/portal.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="page">
+
+  <header class="portal-header">
+    <div class="portal-header-left">
+      <a href="../index.html" class="logo">
+        <i class="fa-solid fa-house"></i>
+        <span>Nomadic Engine</span>
+      </a>
+    </div>
+
+    <nav class="portal-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="orders.html">Orders</a>
+      <a href="profile.html" class="active">Profile</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="portal-header-right">
+     <a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+    </div>
+  </header>
+
+  <section class="portal-section">
+    <div class="container container-md">
+
+      <div class="portal-intro">
+        <h1>Profile</h1>
+      </div>
+
+      <div class="portal-card profile-card">
+        <form id="profileForm">
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" value="Afra Lavaei">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" value="afra@example.com" disabled>
+          </div>
+
+          <div class="success-box" id="profileMessage" style="display: none;">
+            Profile updated successfully
+          </div>
+
+          <button type="submit" class="primary-btn" id="saveProfileBtn">
+            Save Changes
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const profileForm = document.getElementById("profileForm");
+    const profileMessage = document.getElementById("profileMessage");
+    const saveProfileBtn = document.getElementById("saveProfileBtn");
+
+    profileForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      profileMessage.style.display = "none";
+      saveProfileBtn.textContent = "Saving...";
+      saveProfileBtn.disabled = true;
+
+      setTimeout(() => {
+        saveProfileBtn.textContent = "Save Changes";
+        saveProfileBtn.disabled = false;
+        profileMessage.style.display = "block";
+
+        setTimeout(() => {
+          profileMessage.style.display = "none";
+        }, 3000);
+      }, 800);
+    });
+  </script>
+
+</body>
+</html>

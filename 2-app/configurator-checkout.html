@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – Nomadic Engine</title>
+
+  <link rel="stylesheet" href="../styles/public.css">
+  <link rel="stylesheet" href="../styles/configurator.css">
+  <link rel="stylesheet" href="../styles/builder.css">
+  <link rel="stylesheet" href="../styles/portal.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="page">
+
+  <header class="portal-header">
+    <div class="portal-header-left">
+      <a href="../index.html" class="logo">
+        <i class="fa-solid fa-house"></i>
+        <span>Nomadic Engine</span>
+      </a>
+    </div>
+
+    <nav class="portal-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="orders.html">Orders</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="portal-header-right">
+      <a href="#" class="login-btn" data-logout-btn>Sign Out</a>
+    </div>
+  </header>
+
+  <section class="configurator-section">
+    <div class="container container-md">
+
+      <div class="config-header" id="checkoutHeader">
+        <div class="config-step-label">
+          <span class="step-number">Checkout</span>
+          <span class="step-divider">—</span>
+          <span>Review and Complete</span>
+        </div>
+
+        <h1>Review and complete</h1>
+
+        <p class="configurator-sub">
+          Give your project a name and finalize your order.
+        </p>
+      </div>
+
+      <div class="checkout-grid" id="checkoutContent">
+
+        <div class="builder-card">
+          <h3>Project Details</h3>
+
+          <div class="error-box" id="errorBox" style="display: none;"></div>
+          <div class="checkout-details-list">
+            <div class="checkout-detail-block">
+              <span class="checkout-label">Location</span>
+              <p class="checkout-value">Not specified</p>
+            </div>
+
+            <div class="checkout-detail-block">
+              <span class="checkout-label">Occupants</span>
+              <p class="checkout-value">2</p>
+            </div>
+
+            <div class="checkout-detail-block">
+              <span class="checkout-label">Prototype</span>
+              <p class="checkout-value">Custom Design</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="projectName">Project Name</label>
+            <input
+              type="text"
+              id="projectName"
+              placeholder="e.g., Mountain Retreat 2026"
+            >
+          </div>
+        </div>
+
+        <div class="builder-card">
+          <h3>Order Summary</h3>
+
+          <div class="order-summary-list">
+            <div class="order-summary-row">
+              <span>Base dwelling</span>
+              <strong>$35,000</strong>
+            </div>
+
+            <div class="order-summary-row">
+              <span>Solar system</span>
+              <strong>$8,000</strong>
+            </div>
+
+            <div class="order-summary-row">
+              <span>Customizations</span>
+              <strong>$2,000</strong>
+            </div>
+
+            <div class="order-total-row">
+              <span>Total</span>
+              <strong>$45,000</strong>
+            </div>
+          </div>
+
+          <button class="primary-btn full-send-btn" id="completeOrderBtn">
+            Complete Order
+          </button>
+
+          <p class="checkout-note">
+            A deposit will be required to begin production.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="checkout-success builder-card" id="checkoutSuccess" style="display: none;">
+        <div class="checkout-success-inner">
+          <i class="fa-solid fa-circle-check"></i>
+          <h2>Order Placed!</h2>
+          <p>Redirecting to your projects...</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const completeOrderBtn = document.getElementById("completeOrderBtn");
+    const checkoutHeader = document.getElementById("checkoutHeader");
+    const checkoutContent = document.getElementById("checkoutContent");
+    const checkoutSuccess = document.getElementById("checkoutSuccess");
+
+    const errorBox = document.getElementById('errorBox');
+    let hideTimeout;
+    function showError(msg) {
+      clearTimeout(hideTimeout);
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+      hideTimeout = setTimeout(hideError, 2000);
+    }
+    function hideError() {
+      errorBox.style.display = 'none';
+    }
+
+    completeOrderBtn.addEventListener("click", function () {
+      const projectName = document.getElementById("projectName").value.trim();
+      if (!projectName) {
+        showError("Please enter a project name before completing the order.");
+        return;
+      }
+      hideError();
+
+      completeOrderBtn.textContent = "Processing...";
+      completeOrderBtn.disabled = true;
+
+      setTimeout(() => {
+        checkoutHeader.style.display = "none";
+        checkoutContent.style.display = "none";
+        checkoutSuccess.style.display = "block";
+
+        setTimeout(() => {
+          window.location.href = "projects.html";
+        }, 2000);
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>

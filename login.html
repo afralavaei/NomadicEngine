@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – Nomadic Engine</title>
+
+  <link rel="stylesheet" href="styles/public.css">
+  <link rel="stylesheet" href="styles/portal.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="page">
+
+  <header class="site-header">
+    <div class="header-left">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-house"></i>
+        <span>Nomadic Engine</span>
+      </a>
+    </div>
+
+    <nav class="header-center">
+      <a href="about.html">About</a>
+      <a href="prototypes.html">Prototypes</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+  </header>
+
+  <section class="login-section">
+    <div class="container container-sm">
+      <div class="login-card" id="loginCard">
+        <h1 id="formTitle">Welcome Back</h1>
+
+        <form id="authForm">
+          <div class="form-group" id="nameGroup" style="display: none;">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+          </div>
+
+          <div class="error-box" id="errorBox" style="display: none;">
+            Please fill in all required fields.
+          </div>
+
+          <button type="submit" class="primary-btn full-btn" id="submitBtn">
+            Sign In
+          </button>
+        </form>
+
+        <div class="login-or">
+          <span>or</span>
+        </div>
+
+        <button type="button" class="google-btn full-btn">
+          <i class="fa-brands fa-google"></i>
+          Continue with Google
+        </button>
+
+        <div class="login-toggle">
+          <button id="toggleModeBtn" type="button">
+            Don’t have an account? Sign up
+          </button>
+        </div>
+      </div>
+
+      <div class="login-card" id="alreadyLoggedInCard" style="display: none;">
+        <h1>You're Already Logged In</h1>
+        <p>You are currently signed in. Redirecting to your dashboard...</p>
+        <div class="already-logged-in-actions">
+          <a href="./2-app/dashboard.html" class="primary-btn">Go to Dashboard</a>
+          <button type="button" class="ghost-btn" id="signOutBtn" data-logout-btn>Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <script>
+  const authForm = document.getElementById("authForm");
+  const toggleModeBtn = document.getElementById("toggleModeBtn");
+  const formTitle = document.getElementById("formTitle");
+  const submitBtn = document.getElementById("submitBtn");
+  const nameGroup = document.getElementById("nameGroup");
+  const errorBox = document.getElementById("errorBox");
+  const fullName = document.getElementById("fullName");
+
+  let isSignUp = false;
+
+  toggleModeBtn.addEventListener("click", function () {
+    isSignUp = !isSignUp;
+    errorBox.style.display = "none";
+
+    if (isSignUp) {
+      formTitle.textContent = "Create Account";
+      submitBtn.textContent = "Sign Up";
+      toggleModeBtn.textContent = "Already have an account? Sign in";
+      nameGroup.style.display = "block";
+      fullName.setAttribute("required", "true");
+    } else {
+      formTitle.textContent = "Welcome Back";
+      submitBtn.textContent = "Sign In";
+      toggleModeBtn.textContent = "Don’t have an account? Sign up";
+      nameGroup.style.display = "none";
+      fullName.removeAttribute("required");
+    }
+  });
+
+  authForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorBox.style.display = "block";
+    errorBox.textContent = "Email and password login is not connected yet. Please use Google login.";
+  });
+</script>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
